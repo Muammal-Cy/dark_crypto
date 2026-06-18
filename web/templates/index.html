@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkCrypto Suite - Web Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        body {
+            background: #0a0e17;
+            color: #00ffc8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: #111b2b;
+            border: 1px solid #00ffc8;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 40px rgba(0, 255, 200, 0.15);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #00ffc8;
+            text-shadow: 0 0 20px #00ffc8;
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7a8ba8;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .col {
+            flex: 1;
+            min-width: 200px;
+        }
+        label {
+            display: block;
+            color: #7a8ba8;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0a141f;
+            border: 1px solid #1f3348;
+            color: #00ffc8;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        select:focus, input:focus, textarea:focus {
+            border-color: #00ffc8;
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 255, 200, 0.2);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #1f3348;
+            color: #7a8ba8;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+            filter: brightness(1.3);
+        }
+        .btn-primary {
+            background: #00ffc8;
+            color: #0a0e17;
+        }
+        .btn-danger {
+            background: #ff3366;
+            color: #fff;
+        }
+        .btn-warning {
+            background: #ffaa00;
+            color: #0a0e17;
+        }
+        .btn-secondary {
+            background: #2a3f5a;
+            color: #00ffc8;
+        }
+        .result-box {
+            background: #0a141f;
+            border: 1px solid #1f3348;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
+            min-height: 60px;
+            color: #00ffc8;
+            word-break: break-all;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .result-box.error {
+            color: #ff3366;
+            border-color: #ff3366;
+        }
+        .result-box.success {
+            border-color: #00ffc8;
+        }
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #1f3348;
+            font-size: 0.7rem;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            background: #1f3348;
+            color: #7a8ba8;
+        }
+        .flex-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .flex-row .btn {
+            flex: 0 1 auto;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ DARKCRYPTO</h1>
+        <div class="subtitle">تشفير · هجوم · اختراق</div>
+
+        <div class="row">
+            <div class="col">
+                <label>🔐 الخوارزمية</label>
+                <select id="algorithm">
+                    <option value="caesar">Caesar (قيصر)</option>
+                    <option value="zigzag">Zigzag (متعرج)</option>
+                    <option value="hill">Hill (هيل 3x3)</option>
+                    <option value="aes">AES-256</option>
+                    <option value="rsa">RSA</option>
+                </select>
+            </div>
+            <div class="col">
+                <label>🔑 المفتاح (Key)</label>
+                <input type="text" id="key" placeholder="مثال: 3 أو GYBNQKURP">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>📝 النص</label>
+                <textarea id="text" placeholder="أدخل النص هنا ...">HELLO</textarea>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="execute('encrypt')">🔒 تشفير</button>
+            <button class="btn btn-danger" onclick="execute('decrypt')">🔓 فك التشفير</button>
+            <button class="btn btn-warning" onclick="execute('bruteforce')">💥 هجوم قيصر</button>
+            <button class="btn btn-secondary" onclick="execute('frequency')">📊 تحليل التكرار</button>
+        </div>
+
+        <div class="flex-row" style="margin-bottom: 15px;">
+            <button class="btn btn-secondary" onclick="generateRSA()" style="flex:0 1 auto;">🔑 توليد مفاتيح RSA</button>
+            <button class="btn btn-secondary" onclick="clearResult()" style="flex:0 1 auto;">🗑️ مسح النتيجة</button>
+        </div>
+
+        <div id="result" class="result-box">⏳ انتظر النتيجة ...</div>
+        <div class="footer">DarkCrypto Suite v2.0 · للاستخدام الأكاديمي فقط</div>
+    </div>
+
+    <script>
+        const resultDiv = document.getElementById('result');
+
+        function setResult(text, isError = false) {
+            resultDiv.textContent = text;
+            resultDiv.className = 'result-box ' + (isError ? 'error' : 'success');
+        }
+
+        function clearResult() {
+            setResult('⏳ جاهز ...', false);
+        }
+
+        async function execute(action) {
+            const algorithm = document.getElementById('algorithm').value;
+            const text = document.getElementById('text').value;
+            const key = document.getElementById('key').value;
+
+            if (!text.trim()) {
+                setResult('⚠️ الرجاء إدخال النص', true);
+                return;
+            }
+
+            // إذا كان الهجوم، لا نحتاج مفتاح
+            if (action === 'bruteforce' || action === 'frequency') {
+                const payload = { text: text };
+                try {
+                    const res = await fetch('/api/' + action, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (data.error) {
+                        setResult('❌ ' + data.error, true);
+                    } else {
+                        if (action === 'bruteforce') {
+                            let output = '💥 نتائج القوة العمياء:\n\n';
+                            data.results.forEach(r => {
+                                output += `الإزاحة ${String(r.shift).padStart(2, '0')}: ${r.text}\n`;
+                            });
+                            setResult(output, false);
+                        } else if (action === 'frequency') {
+                            let output = '📊 تحليل التكرار:\n\n';
+                            data.results.forEach(r => {
+                                output += `${r.char}: ${r.count} (${r.percentage}%)\n`;
+                            });
+                            setResult(output, false);
+                        }
+                    }
+                } catch (err) {
+                    setResult('❌ خطأ في الاتصال: ' + err.message, true);
+                }
+                return;
+            }
+
+            // التشفير أو فك التشفير
+            if (!key.trim() && algorithm !== 'zigzag') {
+                setResult('⚠️ المفتاح مطلوب لهذه الخوارزمية', true);
+                return;
+            }
+
+            const payload = {
+                algorithm: algorithm,
+                text: text,
+                key: key
+            };
+
+            try {
+                const res = await fetch('/api/' + action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.error) {
+                    setResult('❌ ' + data.error, true);
+                } else {
+                    setResult('✅ النتيجة: \n' + data.result, false);
+                }
+            } catch (err) {
+                setResult('❌ خطأ في الاتصال: ' + err.message, true);
+            }
+        }
+
+        async function generateRSA() {
+            setResult('⏳ جاري توليد مفاتيح RSA ... انتظر لحظات');
+            try {
+                const res = await fetch('/api/generate_rsa', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const data = await res.json();
+                if (data.error) {
+                    setResult('❌ ' + data.error, true);
+                } else {
+                    setResult(`🔑 تم التوليد بنجاح!\n\nالمفتاح العمومي (Public):\n${data.public_key}\n\nالمفتاح الخاص (Private):\n${data.private_key}`, false);
+                }
+            } catch (err) {
+                setResult('❌ خطأ: ' + err.message, true);
+            }
+        }
+
+        // تشغيل تجريبي عند التحميل
+        window.onload = function() {
+            setResult('🔮 جاهز للعمليات. اختر خوارزمية واضغط على أحد الأزرار.', false);
+        };
+    </script>
+</body>
+</html>
